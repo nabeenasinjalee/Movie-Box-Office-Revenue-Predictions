@@ -28,7 +28,6 @@ o	Seaborn
 o	scikit-learn
 
 
-
 Model Evaluation
 •	R²: proportion of revenue variation explained.
 •	RMSE: average error that penalises large misses more heavily.
@@ -41,7 +40,6 @@ Model
 Random Forest	0.5728	1.084545e+08	3.582275e+07	0.5608
 Linear Regression	0.4579	1.221758e+08	4.125022e+07	0.5116
 Lasso Regression	0.4553	1.224645e+08	4.127771e+07	0.5114
-
 
 Conclusion
 This project applies machine learning to movie box office revenue prediction using only pre-release information. Through EDA, careful handling of missing financial data, feature engineering, feature selection and hyperparameter tuning, it shows that a tuned Random Forest generalises best on unseen movies, while the linear models give a simpler but weaker baseline.
