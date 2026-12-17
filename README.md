@@ -1,12 +1,9 @@
-﻿Predicting Movie Box Office Revenue
+Predicting Movie Box Office Revenue
 Project Overview
 •	This project predicts movie box office revenue using machine learning. It uses pre-release information such as budget, runtime, genre, production details and release date to identify factors associated with box office revenue.
 •	Audience ratings, vote counts and popularity are explored during EDA but are excluded from the models because they are collected after release and would cause data leakage.
 •	The project follows a complete machine learning workflow: data exploration, preprocessing, feature engineering, missing-value comparison, feature selection, hyperparameter tuning and final test-set evaluation.
 
-Code Repository
-•	GitHub Repository: 
-•	The repository contains the Jupyter Notebook (‘Movie_Box_Office_Revenue.ipynb’) and supporting documentation needed to reproduce the analysis.
 Technologies and Libraries
 •	Python 3
 •	Jupyter Notebook / Google Colab
@@ -15,43 +12,11 @@ Technologies and Libraries
 •	Matplotlib and Seaborn for visualisation
 •	Scikit-learn for pipelines, feature selection, tuning and evaluation
 
+
 Data
 •	Data Source: TMDB Raw Movie Dataset (2010–2025) - 17,978 Records | Zenodo
 •	The analysis uses ‘movies_raw.csv’ (17,978 rows × 16 columns). 
-•	Columns:
-‘movie_id’, ‘title’, ‘release_date’, ‘status’, ‘budget’, ‘revenue’, ‘runtime’, ‘genres’, ‘production_companies’, ‘production_countries’, ‘spoken_languages’, ‘original_language’, ‘vote_average’, ‘vote_count’, ‘popularity’, ‘adult’
-•	Multi-valued fields (genres, companies, countries, languages) are pipe-separated (‘|’).
 
-Note: the dataset must be available before running the notebook. The notebook currently loads it from Google Drive.
-
-Project Workflow
-The notebook has three parts: preprocessing, baseline modelling, and feature selection / tuning / final evaluation.
-•	Data loading and exploration: shape, data types, duplicate check (no duplicate records or movie IDs were found), missing values and zero values.
-•	Exploratory data analysis: budget and revenue distributions, budget–revenue relationship, correlation matrix, box plots with IQR outlier counts, and genre frequency.
-•	Data cleaning:
-o	Missing categorical values are replaced with `Unknown`.
-o	Zeros in ‘budget’, ‘revenue’ and ‘runtime’ are treated as unreported and converted to NaN.
-o	Rows with missing revenue (the target) are dropped.
-o	Implausible values are removed or set to missing: revenue < $1,000 (row dropped), budget < $1,000 and runtime < 40 minutes (set to NaN).
-o	Valid extreme values are retained.
-•	Feature engineering: 
-o	date features (year, month, quarter, weekday, cyclical month, summer, holiday and COVID flags), counts of genres, companies, countries and languages, multi-hot genre columns (genres with at least 150 movies), US and English flags, language group, ‘budget_missing’, ‘log_budget’ and ‘log_revenue’.
-•	Missing-budget treatment: two datasets are built for comparison.
-o	Imputation Dataset:  6,777 records (37.7% of the original); missing budgets are kept as NaN and median-imputed later inside the training pipeline.
-o	Deletion Dataset: 4,090 records (22.75% of the original); rows with missing budget are removed.
-•	Selection-bias Analysis: 
-o	films with a missing budget differ systematically from those with a reported budget (lower median revenue, less often English-language), so the missing budget is not missing at random.
-•	Baseline modelling: 
-o	Multiple Linear Regression, Lasso and Random Forest are compared with five-fold cross-validation on an 8-feature set, and median imputation is compared with budget deletion.
-•	Feature Recipes: 
-o	Three setups are compared using cross-validation: (1) original 8 features with raw revenue, (2) original 8 features with log revenue, (3) expanded features with log revenue. The best recipe is carried forward.
-•	Feature Selection: 
-o	RFECV with Lasso and RFE with Random Forest. RFE is placed inside the cross-validation pipeline to avoid leakage.
-•	Hyperparameter Tuning:
-o	 GridSearchCV for Lasso (‘alpha’) and Random Forest (‘max_depth’, ‘min_samples_leaf’, ‘max_features’). Linear Regression has no hyperparameters to tune.
-•	Final Evaluation:
-o	 tuned models are evaluated once on the held-out 20% test set, followed by residual plots and permutation importance.
-Median imputation and scaling are fitted on training data only, inside the modelling pipelines, to prevent data leakage.
 Installation and Requirements
 pip install pandas numpy matplotlib seaborn scikit-learn jupyter
 OR 
@@ -61,15 +26,9 @@ o	Numpy
 o	Matplotlib
 o	Seaborn
 o	scikit-learn
-How to Run the Analysis
-Option 1: Google Colab
-•	Open https://colab.research.google.com/ and upload or open ‘Movie_Box_Office_Revenue.ipynb’.
-•	Upload movies_raw.csv on you colab.
-•	Run the cells sequentially from the first cell and authorise Google Drive access when prompted.
-•	The notebook exports two cleaned files of imputation and deletion.
-Option 2: Running Locally
-•	Clone or download the repository and install the libraries.
-•	In the data-loading cell, remove the import from colab, and load the file locally:
+
+
+
 Model Evaluation
 •	R²: proportion of revenue variation explained.
 •	RMSE: average error that penalises large misses more heavily.
@@ -82,16 +41,7 @@ Model
 Random Forest	0.5728	1.084545e+08	3.582275e+07	0.5608
 Linear Regression	0.4579	1.221758e+08	4.125022e+07	0.5116
 Lasso Regression	0.4553	1.224645e+08	4.127771e+07	0.5114
-Best model on the test set: Random Forest
-Limitations:
-•	Random splitting measures performance on randomly held-out movies, not future releases.
-•	Only movies with reported revenue are used (37.7% of the original data).
-•	The historical availability of the pre-release features has not been verified.
-Reproducibility
-•	Use the original `movies_raw.csv`.
-•	Install the required libraries.
-•	Execute the cells in order.
-•	The analysis uses ‘RANDOM_STATE=42’, a 20% test set and five-fold shuffled cross-validation throughout.
+
+
 Conclusion
 This project applies machine learning to movie box office revenue prediction using only pre-release information. Through EDA, careful handling of missing financial data, feature engineering, feature selection and hyperparameter tuning, it shows that a tuned Random Forest generalises best on unseen movies, while the linear models give a simpler but weaker baseline.
-
